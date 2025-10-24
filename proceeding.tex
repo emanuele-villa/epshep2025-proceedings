@@ -1,0 +1,176 @@
+% Please make sure you insert your
+% data according to the instructions in PoSauthmanual.pdf
+\documentclass[a4paper,11pt]{article}
+\usepackage{pos}
+\usepackage{tikz}
+
+\title{Commissioning and performance of the TOF detector for the T2K ND280 Upgrade}
+%% \ShortTitle{Short Title for header}
+
+\author[a,b]{Emanuele Villa}
+\author*[a]{Lorenzo Giannessi}
+
+% Uncomment if you need to display "on behalf" data on the first page
+\onbehalf{for the T2K collaboration}
+
+
+\affiliation[a]{Universit\'{e} de Gen\`{e}ve, Section de Physique, DPNC, 1205 Gen\`{e}ve, Switzerland}
+\affiliation[b]{CERN, 1211 Geneva 23, Switzerland}
+
+\emailAdd{emanuele.villa@cern.ch}
+\emailAdd{lorenzo.giannessi@unige.ch}
+
+\abstract{The T2K experiment has recently upgraded its off-axis near detector, ND280, to enhance its capabilities in constraining neutrino interaction systematics for oscillation analyses. A key component of this upgrade is the Time-of-Flight (TOF) detector, designed to provide precise timing information for particle identification and background rejection. This proceeding presents the design, installation, and commissioning of the TOF detector, along with preliminary performance results obtained from cosmic ray and beam data. After applying an MCMC-based calibration procedure, we achieve a time resolution of 175~ps.}
+
+%% This will be set according to conference metadata
+\FullConference{EPS-HEP 2025, \\ 15--24 July 2025\\ Marseille, France\\}
+
+%% \tableofcontents
+
+\begin{document}
+\maketitle
+
+\section{T2K and the ND280 upgrade}\label{sec:t2k-nd280}
+    T2K~\cite{T2K2011} is a long-baseline neutrino oscillation experiment in Japan, where the J-PARC proton accelerator is used to produce a $\nu_{\mu}$ or $\bar\nu_{\mu}$ beam directed to Super-Kamiokande, the far detector.
+    A near detector complex is located 280~m downstream of the neutrino production target, including INGRID (an on-axis detector for flux monitoring) and ND280.
+    The latter is placed $2.5^\circ$ off-axis with respect to the beam, at the same angle as SK, in order to make the neutrino flux narrower and peak at 600~MeV.
+
+    ND280 is used to characterize the unoscillated flux and constrain interaction systematics used for the oscillation analysis: T2K measures oscillation parameters by observing $\nu_{\mu}$ disappearance and $\nu_e$ appearance, enabling precise measurements of neutrino mixing angles and mass-squared differences, as well as the CP-violating phase $\delta_{CP}$.
+
+    \begin{figure}[hb]
+        \centering
+        \includegraphics[width=.7\textwidth]{figs/t2k.png}
+        \caption{The T2K experiment~\cite{T2K2011}.}\label{fig:t2k}
+    \end{figure}
+
+    ND280 has been recently upgraded by replacing the upstream section, the P0D (Pi0 detector), with three new sub-detectors (Fig.~\ref{fig:nd280-upgrade}) to improve reconstruction capabilities:
+    \begin{itemize}
+    \item two High-Angle Time Projection Chambers (HATs),
+    \item the Super Fine Grained Detector (SFGD), an active neutrino target,
+    \item six Time-Of-Flight (TOF) planes surrounding the inner detectors.
+    \end{itemize}
+
+    The ND280 Upgrade goals include: improving proton detection, including high-angle tracks in selections, reconstructing neutron kinematics from time-of-flight, improving sample purity, and increasing the collected statistics.
+    Improvements also include the possibility to identify neutrons and tackle the problem of invisible energy in neutrino interactions.
+
+    \begin{figure}[h!]
+        \centering
+        \includegraphics[width=.6\textwidth]{figs/upgrade.jpg}
+        \caption{The subdetectors of the ND280 upgrade~\cite{nd280up}.}
+        \label{fig:nd280-upgrade}
+    \end{figure}
+
+\section{Time-of-Flight detector design and installation}\label{sec:tof-design-install}
+    The TOF system consists of six similar plane modules assembled in a cube-like enclosure providing an almost $4\pi$ coverage around HATs and SFGD, visible in Fig.~\ref{fig:nd280-upgrade}. 
+    Each plane has a size of roughly $4~m^2$ and features 20 plastic scintillator bars, each $\sim$2.2 m long, read out by an array of 8 SiPMs on each side.
+
+    The TOF provides a precise time reference for tracks crossing the detectors (contributing to PID and to HAT timing reconstruction), rejection of out-of-fiducial-volume particles that constitute a major background for neutrino selections, and a cosmic trigger for SFGD and HATs.
+
+    Installation at J-PARC was performed in several steps, interleaved with the installation of HATs and SFGD. 
+    The procedure included lowering the detectors to the ND280 pit, roughly 30~m below ground level, fixing them onto the existing basket structure and connecting all systems: readout channels to the Data Acquisition (DAQ) system, the cooling services, the Slow Control system (used for powering the SiPMs and temperature monitoring).
+
+    All steps were completed successfully between July 2023 and May 2024, which marked the end of the ND280 upgrade installation.
+    For the TOF, the process had already been rehearsed during a full installation test at CERN prior to shipping, on a mockup of the ND280 basket.
+
+    \begin{figure}[hb]
+        \centering
+        \includegraphics[width=.42\textwidth]{figs/installation_vertical.jpg}\hfill
+        \includegraphics[width=.42\textwidth]{figs/installed_2planes.jpg}
+        \caption{TOF detector installation. Left: lowering of a plane to the pit. Right: first two planes installed in the ND280 basket, before SFGD and HATs placement.}\label{fig:tof-install}
+    \end{figure}
+
+    The behavior of the detector was checked throughout the installation, making use of a simple standalone reconstruction code developed for monitoring and data quality assessment.
+    The whole TOF has proven to be extremely stable, with all channels responding as expected without failures in the first two years of operation.
+    Given the excellent coverage around the other upgrade detectors, the TOF has also been used to provide a cosmic trigger for commissioning and calibration purposes.
+
+    \begin{figure}[ht]
+        \centering
+            \includegraphics[width=0.7\linewidth]{figs/evtDisplay.png}
+            \caption{Event display from a beam run, showing all bars of all planes collecting hits (in red).} \label{fig:evt-display}
+    \end{figure}
+
+\section{Detector characterization and performances}\label{sec:performance}
+    \subsection{Single bar response}
+        A cosmic test bench was used to characterize spare scintillator bars prior to installation.
+        Each bar was scanned at about 21 positions, collecting about $10^3$ events per point with an external two-scintillator trigger.
+        Average waveforms show a primary pulse plus a reflected secondary from the far end, deforming the rising edge depending on distance (Fig.~\ref{fig:singlebar}).
+        Hit times are extracted with a 10\% CFD; the time difference between ends is used to reconstruct position.
+        The time resolution is the spread of this difference around the expectation, worsening with distance from the readout, though overlap of the secondary pulse near the far end can improve it.
+
+        \begin{figure}[hb]
+            \centering
+                \begin{minipage}[t]{.62\textwidth}
+                    \centering
+                    \begin{tikzpicture}
+                        \node[inner sep=0pt] (img) {\includegraphics[width=0.85\linewidth]{figs/wfs.png}};
+                        \node[anchor=south east, xshift=-40, yshift=70, opacity=0.85, text opacity=1, rounded corners=1pt] at (img.south east) {\scriptsize\textbf{T2K work in progress}};
+                    \end{tikzpicture}
+                \end{minipage}\hfill
+                \begin{minipage}[t]{.32\textwidth}
+                    \centering
+                    \begin{tikzpicture}
+                        \node[inner sep=0pt] (img) {\includegraphics[width=\linewidth]{figs/time_reso_singlebar.png}};
+                        \node[anchor=south east, xshift=-20, yshift=70, opacity=0.85, text opacity=1, rounded corners=2pt] at (img.south east) {\scriptsize\textbf{T2K work in progress}};
+                    \end{tikzpicture}
+                \end{minipage}
+            \caption{Single-bar waveform features and representative single-bar timing resolution.}
+            \label{fig:singlebar}
+        \end{figure}
+
+    \subsection{Detector time resolution}
+        After first-order calibrations to account for cable lengths, a finer tuning is required to achieve the target resolution.
+        An MCMC-based calibration was established and presented in \cite{calibration}.
+        A cosmic dataset is used, in order to have long tracks crossing two planes, mostly Top and Bottom ones.
+        For each bar, offsets are computed from the mean $\Delta t$ over all events (after correcting for the expected time-of-flight with $\sim$3 cm position accuracy from single-bar studies), optionally applying damping factors across iterations. 
+        The overall effect is to absorb second-order geometry, cabling, and electronics offsets across the system. 
+        Using this procedure, the time resolution for a track improves from 422~ps to 248~ps.
+        The single-hit resolution (per bar) is obtained by dividing by $\sqrt{2}$, resulting in a post-calibration value of 175~ps.
+
+        \begin{figure}[ht]
+            \centering
+            \includegraphics[width=.42\textwidth]{figs/offsets_before.png}\hfill
+            \includegraphics[width=.42\textwidth]{figs/offsets_after.png}
+            \caption{Calibration offsets before and after the per-bar offset correction using cosmics: averages go to 0~\cite{calibration}.}
+            \label{fig:timeres}
+        \end{figure}
+
+    \subsection{Timing capabilities}
+        The T2K beam spill features eight bunches, about 50~ns wide, separated by about 580~ns.
+        The TOF can resolve them very clearly, thanks to the excellent time resolution, as shown in Fig.~\ref{fig:bunches}.
+        The reconstructed Gaussian width of each bunch is around 20~ns (before calibrations).
+        This shows the capability of TOF to provide information for the estimation of the absolute track time for the HATs, which are much slower detectors.
+        Rejection of out-of-fiducial-volume particles can also be achieved, contributing to particle identification and to the rejection of out-of-fiducial-volume tracks.
+
+        \begin{figure}[ht]
+            \centering
+            \begin{tikzpicture}
+                \node[inner sep=0pt] (img) {\includegraphics[width=0.55\textwidth]{figs/bunches.png}};
+                \node[anchor=south east, xshift=-20, yshift=25,, opacity=0.85, text opacity=1, rounded corners=2pt] at (img.south east) {\scriptsize\textbf{T2K work in progress}};
+            \end{tikzpicture}
+            \caption{Neutrino beam bunch structure resolved by TOF.}\label{fig:bunches}
+        \end{figure}
+
+
+\section{Conclusions}
+    The ND280 TOF detector has been successfully designed, installed, and commissioned as part of the ND280 upgrade.
+    Preliminary performance results from cosmic data show promising timing capabilities, with ongoing work to finalize calibrations and performance metrics.
+    The TOF is expected to play an important role in enhancing ND280's ability to constrain neutrino interaction systematics for T2K's oscillation analyses, in particular contributing to background rejection, topology selection and PID.
+
+\begin{thebibliography}{99}
+\bibitem{T2K2011}
+K.~Abe et~al., ``The T2K experiment'', arXiv:1106.1238 (2011).
+
+\bibitem{ND280TDR2019}
+K.~Abe et~al., ``T2K ND280 Upgrade: Technical Design Report'', arXiv:1901.03750 (2019).
+
+\bibitem{nd280up}
+K.~Abe et~al., ``T2K ND280 Upgrade: Technical Design Report'', arXiv:1901.03750 (2019).
+
+\bibitem{Korzenev2021}
+A.~Korzenev et~al., ``A 4$\pi$ time-of-flight detector for the ND280/T2K upgrade'', arXiv:2109.03078 (2021).
+
+\bibitem{calibration}
+S.~Abe et~al., ``Introducing a Markov Chain-Based Time Calibration Procedure for Multi-Channel Particle Detectors: Application to the SuperFGD and ToF Detectors of the T2K Experiment'', arXiv:2508.07846 (2025), \url{https://arxiv.org/abs/2508.07846}.
+\end{thebibliography}
+
+\end{document}
